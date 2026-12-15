@@ -239,8 +239,15 @@
                 <div id="heroSliderCard"
                      class="relative rounded-3xl overflow-hidden flex-1 min-h-0 hero-tech-env border border-[#E8E1D5] shadow-lg select-none">
 
-                    <!-- Layer 0: Subtle Architectural Grid -->
-                    <div class="absolute inset-0 hero-tech-grid pointer-events-none"></div>
+                    <!-- Layer 0: Pre-Blurred Software Office Bokeh Environment (Zero Live-Blur GPU Cost) -->
+                    <img src="imgs/hero-office-bg.webp"
+                         alt=""
+                         aria-hidden="true"
+                         loading="eager"
+                         decoding="async"
+                         class="absolute inset-0 w-full h-full object-cover object-center opacity-60 pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-[#0E1117]/80 via-[#101319]/45 to-[#101319]/35 pointer-events-none"></div>
+                    <div class="absolute inset-0 hero-tech-grid opacity-55 pointer-events-none"></div>
 
                     <!-- Layer 1 (Behind Portrait): Ultra-Slow Floating Glass Tech Tiles (Zero JS / GPU-Only) -->
                     <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none" aria-hidden="true">
