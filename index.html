@@ -124,7 +124,7 @@
                             <a href="#projects" data-tab="projects"
                                onclick="event.preventDefault(); window.HakimApp.switchTab('projects')"
                                class="desktop-nav-item px-3.5 py-1.5 rounded-full text-sm text-white/80 font-medium hover:text-white hover:bg-white/15 transition flex flex-col items-center cursor-pointer">
-                                <span data-i18n="nav_projects">Systems</span>
+                                <span data-i18n="nav_projects">Portfolio</span>
                                 <span class="desktop-nav-indicator w-4 h-0.5 rounded-full bg-[#F6EFE2] mt-0.5 opacity-0 scale-x-0 transition-all duration-200"></span>
                             </a>
                             <a href="#experience" data-tab="experience"
@@ -249,36 +249,56 @@
                     <div class="absolute inset-0 bg-gradient-to-tr from-[#0E1117]/80 via-[#101319]/45 to-[#101319]/35 pointer-events-none"></div>
                     <div class="absolute inset-0 hero-tech-grid opacity-55 pointer-events-none"></div>
 
-                    <!-- Layer 1 (Behind Portrait): Ultra-Slow Floating Glass Tech Tiles (Zero JS / GPU-Only) -->
+                    <!-- Layer 1 (Behind Portrait): Ultra-Slow Floating Glass Tech Bubbles (Real WebP Logos Only, Zero JS) -->
                     <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none" aria-hidden="true">
-                        <!-- PHP Tile -->
-                        <div class="tech-float-tile drift-1 w-14 h-14 sm:w-16 sm:h-16 md:w-[74px] md:h-[74px] top-[10%] left-[8%] md:left-[48%] opacity-75">
-                            <span class="font-mono-code font-bold text-sm sm:text-base md:text-lg text-[#9CB4F8] tracking-tight">php</span>
+                        <!-- PHP Bubble -->
+                        <div class="tech-float-tile drift-1 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 top-[7%] left-[8%] md:left-[47%] opacity-85 p-3.5">
+                            <img src="imgs/tech/php.webp" alt="PHP" width="52" height="52" loading="eager" decoding="async" class="w-full h-full object-contain">
                         </div>
 
-                        <!-- Laravel Tile -->
-                        <div class="tech-float-tile drift-2 w-14 h-14 sm:w-16 sm:h-16 md:w-[76px] md:h-[76px] top-[7%] right-[10%] md:right-[6%] opacity-80">
-                            <i class="fa-brands fa-laravel text-2xl sm:text-3xl text-[#F58C64]"></i>
+                        <!-- Laravel Bubble -->
+                        <div class="tech-float-tile drift-2 w-16 h-16 sm:w-20 sm:h-20 md:w-[98px] md:h-[98px] top-[7%] right-[7%] md:right-[5%] opacity-90 p-4">
+                            <img src="imgs/tech/laravel.webp" alt="Laravel" width="52" height="52" loading="eager" decoding="async" class="w-full h-full object-contain">
                         </div>
 
-                        <!-- AWS Tile -->
-                        <div class="tech-float-tile drift-3 w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] top-[38%] right-[5%] md:right-[3%] opacity-75">
-                            <i class="fa-brands fa-aws text-2xl sm:text-3xl text-[#F2B35B]"></i>
+                        <!-- AWS Bubble -->
+                        <div class="tech-float-tile drift-3 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 top-[38%] right-[4%] md:right-[2.5%] opacity-85 p-3.5">
+                            <img src="imgs/tech/aws.webp" alt="AWS" width="52" height="52" loading="eager" decoding="async" class="w-full h-full object-contain">
                         </div>
 
-                        <!-- AI Tile -->
-                        <div class="tech-float-tile drift-4 w-13 h-13 sm:w-15 sm:h-15 md:w-[68px] md:h-[68px] top-[40%] left-[6%] md:left-[42%] opacity-70">
-                            <span class="font-heading font-extrabold text-base sm:text-lg md:text-xl text-[#D4C4FA] tracking-wide">AI</span>
+                        <!-- AI Bubble -->
+                        <div class="tech-float-tile drift-4 w-15 h-15 sm:w-18 sm:h-18 md:w-[88px] md:h-[88px] top-[40%] left-[5%] md:left-[37%] opacity-80 p-3.5">
+                            <img src="imgs/tech/ai.webp" alt="AI" width="48" height="48" loading="eager" decoding="async" class="w-full h-full object-contain">
                         </div>
 
-                        <!-- MySQL / Database Tile -->
-                        <div class="tech-float-tile drift-5 w-14 h-14 sm:w-16 sm:h-16 md:w-[70px] md:h-[70px] top-[14%] left-[44%] md:left-[26%] opacity-60 hidden sm:flex">
-                            <i class="fa-solid fa-database text-xl sm:text-2xl text-[#6CC3E6]"></i>
+                        <!-- MySQL Bubble -->
+                        <div class="tech-float-tile drift-5 w-16 h-16 sm:w-18 sm:h-18 md:w-[90px] md:h-[90px] top-[7%] left-[42%] md:left-[22%] opacity-75 hidden sm:flex p-3.5">
+                            <img src="imgs/tech/mysql.webp" alt="MySQL" width="48" height="48" loading="eager" decoding="async" class="w-full h-full object-contain">
                         </div>
 
-                        <!-- Code / Architecture Tile -->
-                        <div class="tech-float-tile drift-6 w-12 h-12 sm:w-14 sm:h-14 md:w-[64px] md:h-[64px] top-[24%] left-[12%] md:left-[10%] opacity-50 hidden md:flex">
-                            <i class="fa-solid fa-code text-lg sm:text-xl text-[#E6D5B8]"></i>
+                        <!-- ERP Bubble -->
+                        <div class="tech-float-tile drift-6 w-16 h-16 sm:w-18 sm:h-18 md:w-[90px] md:h-[90px] top-[25%] left-[7%] md:left-[6%] opacity-80 hidden md:flex p-3.5">
+                            <img src="imgs/tech/erp.webp" alt="ERP" width="48" height="48" loading="eager" decoding="async" class="w-full h-full object-contain">
+                        </div>
+
+                        <!-- Google Bubble -->
+                        <div class="tech-float-tile drift-7 w-15 h-15 sm:w-18 sm:h-18 md:w-[86px] md:h-[86px] top-[9%] left-[24%] md:left-[34%] opacity-80 hidden sm:flex p-4">
+                            <img src="imgs/tech/google.webp" alt="Google" width="46" height="46" loading="eager" decoding="async" class="w-full h-full object-contain">
+                        </div>
+
+                        <!-- Firebase Bubble -->
+                        <div class="tech-float-tile drift-8 w-16 h-16 sm:w-18 sm:h-18 md:w-[88px] md:h-[88px] top-[28%] left-[5%] md:left-[21%] opacity-80 flex p-3.5">
+                            <img src="imgs/tech/firebase.webp" alt="Firebase" width="48" height="48" loading="eager" decoding="async" class="w-full h-full object-contain">
+                        </div>
+
+                        <!-- JavaScript Bubble -->
+                        <div class="tech-float-tile drift-9 w-16 h-16 sm:w-18 sm:h-18 md:w-[88px] md:h-[88px] top-[23%] right-[6%] md:right-[15%] opacity-85 flex p-4">
+                            <img src="imgs/tech/javascript.webp" alt="JavaScript" width="46" height="46" loading="eager" decoding="async" class="w-full h-full object-contain rounded-md">
+                        </div>
+
+                        <!-- GitHub Bubble -->
+                        <div class="tech-float-tile drift-10 w-15 h-15 sm:w-18 sm:h-18 md:w-[84px] md:h-[84px] top-[6%] left-[12%] md:left-[9%] opacity-75 hidden md:flex p-4">
+                            <img src="imgs/tech/github.webp" alt="GitHub" width="46" height="46" loading="eager" decoding="async" class="w-full h-full object-contain">
                         </div>
                     </div>
 
@@ -346,7 +366,7 @@
                             data-i18n="filter_websites">Websites</button>
                 </div>
 
-                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </section>
 
             <!-- ==================== VIEW 3: EXPERIENCE & EDUCATION ==================== -->
@@ -596,7 +616,7 @@
                         onclick="window.HakimApp.switchTab('projects')"
                         class="mobile-nav-item flex flex-col items-center justify-center py-1 min-h-[48px] text-[#8B8278] font-medium transition cursor-pointer">
                     <i class="fa-solid fa-layer-group text-base mb-1"></i>
-                    <span class="text-[11px] leading-none" data-i18n="nav_projects">Systems</span>
+                    <span class="text-[11px] leading-none" data-i18n="nav_projects">Portfolio</span>
                     <span class="w-1.5 h-1.5 rounded-full bg-transparent mt-1 nav-dot"></span>
                 </button>
 
@@ -678,7 +698,7 @@
                     <button type="button" data-tab="projects"
                             onclick="window.HakimApp.openFromDrawer('projects')"
                             class="drawer-item drawer-nav-link w-full min-h-[46px] px-4 py-3 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E8E1D5] flex items-center justify-between text-sm font-semibold text-[#211C18] transition cursor-pointer">
-                        <span data-i18n="nav_projects">Systems</span>
+                        <span data-i18n="nav_projects">Portfolio</span>
                         <span class="text-[#8F6D3B] font-bold" data-dir-chevron>›</span>
                     </button>
                     <button type="button" data-tab="experience"

@@ -365,12 +365,13 @@ body.simulated-fullscreen #mobileBottomNav {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 1.15rem;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 48%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.20);
     box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.22),
-        0 12px 28px -8px rgba(0, 0, 0, 0.55);
+        inset 0 2px 5px rgba(255, 255, 255, 0.28),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.28),
+        0 12px 28px -8px rgba(0, 0, 0, 0.52);
     will-change: transform;
     pointer-events: none;
     user-select: none;
@@ -404,6 +405,10 @@ body:not(.view-home) .tech-float-tile {
 .drift-4 { animation: floatDriftB 37s ease-in-out -16s infinite alternate; }
 .drift-5 { animation: floatDriftA 33s ease-in-out -21s infinite alternate; }
 .drift-6 { animation: floatDriftC 29s ease-in-out -9s infinite alternate; }
+.drift-7 { animation: floatDriftB 36s ease-in-out -14s infinite alternate; }
+.drift-8 { animation: floatDriftA 32s ease-in-out -19s infinite alternate; }
+.drift-9 { animation: floatDriftC 38s ease-in-out -6s infinite alternate; }
+.drift-10 { animation: floatDriftB 30s ease-in-out -24s infinite alternate; }
 
 /* ============================================================
    Experience Timeline & Floating Left Year Scrollspy Buttons

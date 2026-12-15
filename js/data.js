@@ -17,7 +17,7 @@ export const I18N = {
 
         // Navigation
         nav_home: 'Overview',
-        nav_projects: 'Systems',
+        nav_projects: 'Portfolio',
         nav_experience: 'Experience',
         nav_skills: 'Skills',
         nav_contact: 'Contact',
@@ -147,7 +147,7 @@ export const I18N = {
         sheet_skills_open_all: 'Open Full Skills Page',
         sheet_systems_title: 'ERP & Production Systems',
         sheet_systems_sub: 'Select a system to inspect its architecture',
-        sheet_systems_open_all: 'Open Full Systems Page',
+        sheet_systems_open_all: 'Open Full Portfolio',
         sheet_project_sub: 'System Architecture Overview',
         sheet_scope_label: 'Key Modules & Engineering Scope',
         sheet_stack_label: 'Technology Stack',
