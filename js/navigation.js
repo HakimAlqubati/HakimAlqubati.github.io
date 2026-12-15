@@ -2,13 +2,34 @@ import { toggleSidebar, closeBottomSheet } from './ui.js';
 
 const VALID_VIEWS = ['home', 'projects', 'experience', 'skills', 'contact'];
 let currentView = 'home';
+const viewHistory = ['home'];
 
 export function getCurrentView() {
     return currentView;
 }
 
-export function switchTab(viewName, { updateHash = true, scrollTop = true } = {}) {
+function syncHeaderBackButton(target) {
+    const backBtn = document.getElementById('headerBackBtn');
+    if (!backBtn) return;
+    const showBack = target !== 'home';
+    backBtn.classList.toggle('hidden', !showBack);
+    backBtn.classList.toggle('inline-flex', showBack);
+}
+
+export function switchTab(viewName, { updateHash = true, scrollTop = true, recordHistory = true } = {}) {
     const target = VALID_VIEWS.includes(viewName) ? viewName : 'home';
+
+    if (recordHistory && target !== currentView) {
+        if (target === 'home') {
+            viewHistory.length = 0;
+            viewHistory.push('home');
+        } else {
+            if (viewHistory[viewHistory.length - 1] !== target) {
+                viewHistory.push(target);
+            }
+        }
+    }
+
     currentView = target;
 
     // 1. Toggle view panels
@@ -17,8 +38,11 @@ export function switchTab(viewName, { updateHash = true, scrollTop = true } = {}
         panel.classList.toggle('is-active', isMatch);
     });
 
-    // Lock home view to single-viewport non-scrolling canvas (Hairline Home UX)
+    // Lock home view to single-viewport non-scrolling canvas
     document.body.classList.toggle('view-home', target === 'home');
+
+    // Sync top-left Back button visibility
+    syncHeaderBackButton(target);
 
     // 2. Sync Desktop Pill Nav
     document.querySelectorAll('.desktop-nav-item').forEach((item) => {
@@ -78,6 +102,19 @@ export function switchTab(viewName, { updateHash = true, scrollTop = true } = {}
     }
 }
 
+export function goBack() {
+    closeBottomSheet();
+    toggleSidebar(false);
+
+    if (viewHistory.length > 1) {
+        viewHistory.pop();
+        const previous = viewHistory[viewHistory.length - 1] || 'home';
+        switchTab(previous, { updateHash: true, scrollTop: true, recordHistory: false });
+    } else {
+        switchTab('home', { updateHash: true, scrollTop: true, recordHistory: false });
+    }
+}
+
 export function openFromDrawer(viewName) {
     toggleSidebar(false);
     closeBottomSheet();
@@ -86,9 +123,14 @@ export function openFromDrawer(viewName) {
 
 export function initNavigation() {
     const initialHash = (window.location.hash || '').replace('#', '').trim();
-    switchTab(VALID_VIEWS.includes(initialHash) ? initialHash : 'home', {
+    const startView = VALID_VIEWS.includes(initialHash) ? initialHash : 'home';
+    if (startView !== 'home') {
+        viewHistory.push(startView);
+    }
+    switchTab(startView, {
         updateHash: false,
         scrollTop: false,
+        recordHistory: false,
     });
 
     window.addEventListener('hashchange', () => {
@@ -96,6 +138,7 @@ export function initNavigation() {
         switchTab(VALID_VIEWS.includes(nextHash) ? nextHash : 'home', {
             updateHash: false,
             scrollTop: true,
+            recordHistory: false,
         });
     });
 }

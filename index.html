@@ -77,20 +77,31 @@
                 <div class="header-shell w-full bg-[#B8935E] text-white rounded-b-[22px] md:rounded-b-[26px] border-b border-white/25 transition-shadow">
                     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] md:h-[78px] flex items-center justify-between gap-3">
 
-                        <!-- Brand Identity -->
-                        <a href="#home"
-                           onclick="event.preventDefault(); window.HakimApp.switchTab('home')"
-                           class="flex items-center gap-3 min-w-0 cursor-pointer group">
-                            <div class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white text-[#211C18] font-heading font-extrabold text-sm md:text-base flex items-center justify-center shrink-0 shadow-xs transition-transform group-hover:scale-105">
-                                HA
-                            </div>
-                            <div class="min-w-0">
-                                <span class="block text-sm sm:text-base md:text-lg font-bold text-white leading-tight truncate"
-                                      data-i18n="brand_short">Hakim Alqubati</span>
-                                <span class="block text-[11px] sm:text-xs text-white/85 font-medium leading-tight truncate mt-0.5"
-                                      data-i18n="brand_role">System Architect</span>
-                            </div>
-                        </a>
+                        <!-- Top-Left Back Button (Visible on Inner Pages) + Brand Identity -->
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <button id="headerBackBtn"
+                                    type="button"
+                                    onclick="window.HakimApp.goBack()"
+                                    aria-label="Go back"
+                                    title="Go back"
+                                    class="hidden header-action-btn bg-white text-[#211C18] hover:bg-[#FAF8F5] hover:text-[#8F6D3B] border border-white/80 shadow-xs cursor-pointer">
+                                <i class="fa-solid fa-arrow-left text-sm"></i>
+                            </button>
+
+                            <a href="#home"
+                               onclick="event.preventDefault(); window.HakimApp.switchTab('home')"
+                               class="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer group">
+                                <div class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white text-[#211C18] font-heading font-extrabold text-sm md:text-base flex items-center justify-center shrink-0 shadow-xs transition-transform group-hover:scale-105">
+                                    HA
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-sm sm:text-base md:text-lg font-bold text-white leading-tight truncate"
+                                          data-i18n="brand_short">Hakim Alqubati</span>
+                                    <span class="block text-[11px] sm:text-xs text-white/85 font-medium leading-tight truncate mt-0.5"
+                                          data-i18n="brand_role">System Architect</span>
+                                </div>
+                            </a>
+                        </div>
 
                         <!-- Desktop Navigation Pill (Hidden on Mobile) -->
                         <nav aria-label="Primary navigation"
@@ -218,10 +229,10 @@
                 <!-- Full-Bleed Portrait Hero with Bottom Translucent Text-Only Slider -->
                 <div id="heroSliderCard"
                      class="relative rounded-3xl overflow-hidden flex-1 min-h-0 bg-[#1B1714] border border-[#E8E1D5] shadow-lg select-none">
-                    <!-- Full-Bleed Theme-Matched Portrait -->
+                    <!-- Full-Bleed Theme-Matched Optimized WebP Portrait (88KB) -->
                     <img id="heroPortraitImg"
-                         src="imgs/hakim-theme.jpg"
-                         onerror="this.onerror=null; this.src='imgs/hakim-1.png';"
+                         src="imgs/hakim-theme.webp"
+                         onerror="this.onerror=null; this.src='imgs/hakim-theme.jpg';"
                          alt="Abdulhakim Alqubati — System Architect"
                          loading="eager"
                          decoding="async"
@@ -252,23 +263,23 @@
                     </p>
                 </div>
 
-                <!-- Filter Bar (Wraps Cleanly on Small Mobile, Zero Clipping) -->
-                <div class="flex flex-wrap items-center gap-2">
+                <!-- Filter Bar (Single-Row Horizontal Scrollable Left/Right, Never Wraps) -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
                     <button type="button" data-project-filter="all"
                             onclick="window.HakimApp.filterProjects('all')"
-                            class="min-h-[38px] px-3.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer"
+                            class="min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition shrink-0 cursor-pointer"
                             data-i18n="filter_all">All</button>
                     <button type="button" data-project-filter="erp"
                             onclick="window.HakimApp.filterProjects('erp')"
-                            class="min-h-[38px] px-3.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer"
+                            class="min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition shrink-0 cursor-pointer"
                             data-i18n="filter_erp">ERP Systems</button>
                     <button type="button" data-project-filter="api"
                             onclick="window.HakimApp.filterProjects('api')"
-                            class="min-h-[38px] px-3.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer"
+                            class="min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition shrink-0 cursor-pointer"
                             data-i18n="filter_api">EdTech &amp; API</button>
                     <button type="button" data-project-filter="commerce"
                             onclick="window.HakimApp.filterProjects('commerce')"
-                            class="min-h-[38px] px-3.5 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer"
+                            class="min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition shrink-0 cursor-pointer"
                             data-i18n="filter_commerce">HR &amp; Commerce</button>
                 </div>
 

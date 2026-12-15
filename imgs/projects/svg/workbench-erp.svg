@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none" role="img" aria-label="Workbench ERP">
+  <!-- Bold Interlocking WB Monogram (Transparent Background) -->
+  <path d="M24 18h18l11 36 11-36h16l11 36 11-36h18L98 76H81L71 45 61 76H44L24 18Z" fill="#0B6B53"/>
+  <path d="M126 18h36c13.5 0 22 6.8 22 16.5 0 6.7-3.9 11.7-10.4 13.7 8.1 1.9 12.9 7.6 12.9 15.1 0 10.6-9 17.7-23.5 17.7h-37V18Zm17.5 13v11.5h15.5c5.2 0 8.5-2.1 8.5-5.8s-3.3-5.7-8.5-5.7h-15.5Zm0 23.5v13h17.2c5.7 0 9.1-2.3 9.1-6.5s-3.4-6.5-9.1-6.5h-17.2Z" fill="#0B6B53"/>
+  <rect x="200" y="18" width="36" height="63" rx="10" fill="#0B6B53" fill-opacity="0.1" stroke="#0B6B53" stroke-width="2.5"/>
+  <path d="M210 38h16M210 49.5h16M210 61h10" stroke="#0B6B53" stroke-width="3" stroke-linecap="round"/>
+  <!-- Clean Lockup Typography -->
+  <text x="130" y="99" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="4" fill="#0B6B53">WORKBENCH ERP</text>
+</svg>

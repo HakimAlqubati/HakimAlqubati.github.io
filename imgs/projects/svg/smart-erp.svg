@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none" role="img" aria-label="Smart Life ERP">
+  <defs>
+    <linearGradient id="slBlue" x1="115" y1="10" x2="145" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1FB6E8"/>
+      <stop offset="100%" stop-color="#0E74C8"/>
+    </linearGradient>
+    <linearGradient id="slGold" x1="112" y1="36" x2="148" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6B83B"/>
+      <stop offset="100%" stop-color="#E58924"/>
+    </linearGradient>
+  </defs>
+  <!-- Flowing S Ribbon Mark (Transparent Background) -->
+  <path d="M144 13c-14-3-29 4-29 15 0 9 9 13 18 16-8-1-13-4-13-10 0-7 10-12 22-10 5 1 9-3 8-7-1-3-3-4-6-4Z" fill="url(#slBlue)"/>
+  <path d="M116 65c14 3 29-4 29-15 0-9-9-13-18-16 8 1 13 4 13 10 0 7-10 12-22 10-5-1-9 3-8 7 1 3 3 4 6 4Z" fill="url(#slGold)"/>
+  <!-- Clean Brand Wordmark -->
+  <text x="130" y="88" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="18" font-weight="700" letter-spacing="4.5" fill="#2A2B5E">SMART LIFE</text>
+  <text x="130" y="104" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="2.2" fill="#6E655D">ASSETS &amp; MANUFACTURING ERP</text>
+</svg>

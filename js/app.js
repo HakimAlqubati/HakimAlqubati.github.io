@@ -10,7 +10,7 @@ import {
     handleSheetBack,
     initSmartHeader,
 } from './ui.js';
-import { switchTab, openFromDrawer, initNavigation } from './navigation.js';
+import { switchTab, goBack, openFromDrawer, initNavigation } from './navigation.js';
 import {
     renderAllDynamicViews,
     renderProjects,
@@ -95,6 +95,7 @@ function toggleLanguage() {
 // Expose clean global API for declarative HTML handlers
 window.HakimApp = {
     switchTab,
+    goBack,
     openFromDrawer,
     toggleSidebar,
     toggleFullscreen,

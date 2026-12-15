@@ -7,79 +7,44 @@ let heroSliderTimer = null;
 let heroTouchStartX = 0;
 
 // ============================================================
-// Precision Brand Emblem Renderer (Zero Cropping Artifacts)
+// Transparent Lightweight Vector SVG Emblem Renderer
 // ============================================================
 function renderBrandEmblem(proj, size = 'md') {
-    const pad = proj.logoCrop ? 'p-0' : (size === 'sm' ? 'px-2 py-1.5' : 'px-4 py-3');
     const dims = size === 'sm'
-        ? `w-14 h-12 rounded-xl ${pad}`
-        : size === 'lg'
-            ? `w-44 sm:w-52 h-24 sm:h-28 rounded-2xl ${pad}`
-            : `w-40 sm:w-44 h-22 sm:h-24 rounded-2xl ${pad}`;
-
-    if (proj.logo) {
-        const bg = proj.logoBg || '#FFFFFF';
-        const imgClass = proj.logoCrop
-            ? 'w-full h-full object-cover scale-[1.12] transition-transform duration-500 group-hover:scale-[1.16]'
-            : 'max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-105';
-
-        return `
-            <div class="${dims} flex items-center justify-center overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.28)] border border-white/25 shrink-0"
-                 style="background-color: ${bg};">
-                <img src="${proj.logo}" alt="${proj.title.en}" loading="lazy" decoding="async" class="${imgClass}">
-            </div>
-        `;
-    }
-
-    if (size === 'sm') {
-        return `
-            <div class="${dims} bg-[#211C18] text-[#F6EFE2] flex items-center justify-center font-heading font-bold text-sm border border-[#E6D5B8]/30 shrink-0">
-                ${proj.monogram || 'CS'}
-            </div>
-        `;
-    }
+        ? 'w-14 h-12 rounded-xl px-1.5 py-1 bg-[#FAF8F5] border border-[#E8E1D5]'
+        : 'w-full h-24 sm:h-28 px-4';
 
     return `
-        <div class="${dims} bg-white flex items-center justify-center gap-3 overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.28)] border border-white/25 shrink-0">
-            <div class="w-10 h-10 rounded-xl bg-[#211C18] text-[#F6EFE2] flex items-center justify-center font-heading font-extrabold text-sm tracking-tight shrink-0">
-                ${proj.monogram || 'CS'}
-            </div>
-            <div class="text-start leading-tight">
-                <span class="block text-xs font-extrabold text-[#211C18] tracking-wide uppercase">Cloud Snap</span>
-                <span class="block text-[10px] font-medium text-[#6E655D]">HR &amp; Commerce</span>
-            </div>
+        <div class="${dims} flex items-center justify-center shrink-0">
+            <img src="${proj.logo}" alt="${proj.title.en}" loading="lazy" decoding="async"
+                 class="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105">
         </div>
     `;
 }
 
 // ============================================================
-// Editorial Project Showcase Banner (Systems Tab & Detail Sheet)
+// Clean Editorial SVG Project Showcase (Systems Tab & Detail Sheet)
 // ============================================================
 function renderProjectVisual(proj) {
     return `
-        <div class="relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-[#1E1915] border border-[#E8E1D5] flex flex-col justify-between p-4">
-            <!-- Atmospheric Project Backdrop -->
-            <img src="${proj.backdrop}" alt="" aria-hidden="true" loading="lazy" decoding="async"
-                 class="absolute inset-0 w-full h-full object-cover object-center opacity-25 scale-105 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#1A1512]/95 via-[#211C18]/75 to-[#211C18]/50 pointer-events-none"></div>
-
-            <!-- Top Row: Company & Year (Zero Overlap with Logo) -->
+        <div class="relative h-44 sm:h-48 rounded-2xl overflow-hidden bg-gradient-to-br from-[#FAF8F5] via-[#F5F1EA] to-[#EFE8DC] border border-[#E8E1D5] flex flex-col justify-between p-4">
+            <!-- Top Row: Company & Year -->
             <div class="relative z-10 flex items-center justify-between gap-2 text-[11px]">
-                <span class="px-2.5 py-1 rounded-full bg-white/12 backdrop-blur-md text-white/95 font-medium border border-white/15">
+                <span class="px-2.5 py-1 rounded-full bg-white text-[#4A433C] font-semibold border border-[#E8E1D5] shadow-2xs">
                     ${proj.company}
                 </span>
-                <span class="font-mono-code text-white/75 px-2 py-0.5 rounded-md bg-black/25 border border-white/10">
+                <span class="font-mono-code text-[#6E655D] px-2 py-0.5 rounded-md bg-white/80 border border-[#E8E1D5]">
                     ${proj.year}
                 </span>
             </div>
 
-            <!-- Centered Precision Brand Pedestal -->
+            <!-- Centered Transparent Vector SVG Logo (Zero Box Background) -->
             <div class="relative z-10 flex items-center justify-center my-auto py-1">
                 ${renderBrandEmblem(proj, 'md')}
             </div>
 
-            <!-- Subtle Bottom Accent Line -->
-            <div class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-[#E6D5B8]/35 to-transparent"></div>
+            <!-- Subtle Bottom Hairline -->
+            <div class="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-[#D8CEBE] to-transparent"></div>
         </div>
     `;
 }
@@ -125,28 +90,24 @@ function renderProjectCard(proj, lang) {
 }
 
 // ============================================================
-// Full-Bleed Portrait Hero: Bottom Text-Only Slider (4 Key Attributes)
+// Full-Bleed Portrait Hero: Bottom Text-Only Slider (Fixed Height, Zero Jump)
 // ============================================================
 const HERO_TEXT_SLIDES = [
     {
-        eyebrow: 'EXPERIENCE · SINCE 2019',
         title: '6+ Years',
-        subtitle: 'Since 2019 — Production backend engineering and enterprise architecture across live business operations.',
+        subtitle: 'Since 2019 · Production backend engineering & architecture.',
     },
     {
-        eyebrow: 'ENTERPRISE PLATFORMS',
         title: 'ERP & SaaS',
-        subtitle: 'Multi-Tenant — Scalable B2B platforms, automated payroll, dynamic shifts, and FIFO inventory systems.',
+        subtitle: 'Multi-Tenant · Scalable B2B & enterprise platforms.',
     },
     {
-        eyebrow: 'CORE ECOSYSTEM',
         title: 'Laravel',
-        subtitle: 'FilamentPHP & Livewire — Clean modular backends, administrative panels, and secure RESTful APIs.',
+        subtitle: 'FilamentPHP · Modular backends & secure REST APIs.',
     },
     {
-        eyebrow: 'DATA ARCHITECTURE',
         title: 'SQL & Schema',
-        subtitle: 'Normalized — Relational database modeling built for strict data integrity and high query performance.',
+        subtitle: 'Normalized · High-integrity relational database design.',
     },
 ];
 
@@ -164,14 +125,11 @@ export function renderHeroSlider() {
     const slide = HERO_TEXT_SLIDES[currentHeroSlide];
 
     content.innerHTML = `
-        <div class="hero-text-animate space-y-1.5 sm:space-y-2">
-            <div class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[#F6EFE2] text-[10px] sm:text-xs font-semibold tracking-[0.14em] uppercase">
-                ${slide.eyebrow}
-            </div>
-            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow-sm">
+        <div class="hero-text-animate space-y-1.5">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-none drop-shadow-sm">
                 ${slide.title}
             </h1>
-            <p class="text-xs sm:text-sm md:text-base text-white/85 font-medium max-w-md md:max-w-xl leading-relaxed">
+            <p class="text-xs sm:text-sm md:text-base text-white/85 font-medium leading-snug min-h-[2.5rem] sm:min-h-[2.75rem] line-clamp-2 max-w-md md:max-w-lg">
                 ${slide.subtitle}
             </p>
         </div>
@@ -248,16 +206,10 @@ export function initHeroSliderTouch() {
 export function openProfileSheet() {
     const bodyHtml = `
         <div class="space-y-4">
-            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E8E1D5]">
-                <img src="imgs/hakim-theme.jpg"
-                     onerror="this.onerror=null; this.src='imgs/hakim-1.png';"
-                     alt="Abdulhakim Alqubati"
-                     class="w-16 h-16 rounded-xl object-cover object-top border border-[#E6D5B8] shrink-0">
-                <div class="min-w-0 space-y-0.5">
-                    <h4 class="text-base font-bold text-[#211C18] leading-snug">Abdulhakim Ahmed Fadl Qaid</h4>
-                    <p class="text-xs font-semibold text-[#8F6D3B]">System Architect &amp; Backend Engineer</p>
-                    <p class="text-[11px] text-[#6E655D]">Sana'a, Yemen · UTC+3 (Remote Ready)</p>
-                </div>
+            <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8E1D5] space-y-1">
+                <h4 class="text-base font-bold text-[#211C18] leading-snug">Abdulhakim Ahmed Fadl Qaid</h4>
+                <p class="text-xs font-semibold text-[#8F6D3B]">System Architect &amp; Backend Engineer</p>
+                <p class="text-xs text-[#6E655D]">Sana'a, Yemen · UTC+3 (Remote Ready)</p>
             </div>
 
             <p class="text-sm text-[#4A433C] leading-relaxed">

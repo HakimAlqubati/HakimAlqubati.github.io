@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none" role="img" aria-label="BawbtMIC School Management">
+  <!-- Minimalist EdTech Backpack & Smart Glasses Emblem (Transparent Background) -->
+  <rect x="117" y="9" width="26" height="10" rx="5" fill="#F6B84B"/>
+  <path d="M107 26c0-9 10-14 23-14s23 5 23 14" stroke="#683D69" stroke-width="4" stroke-linecap="round"/>
+  <rect x="97" y="24" width="66" height="50" rx="18" fill="#2A9EE0"/>
+  <path d="M97 34c0-10 14-18 33-18s33 8 33 18" stroke="#8CC63F" stroke-width="6" stroke-linecap="round"/>
+  <!-- Glasses -->
+  <rect x="106" y="38" width="21" height="18" rx="6" fill="#FFFFFF" stroke="#F6B84B" stroke-width="3"/>
+  <rect x="133" y="38" width="21" height="18" rx="6" fill="#FFFFFF" stroke="#F6B84B" stroke-width="3"/>
+  <path d="M127 47h6" stroke="#F6B84B" stroke-width="3"/>
+  <circle cx="116.5" cy="47" r="3.5" fill="#211C18"/>
+  <circle cx="143.5" cy="47" r="3.5" fill="#211C18"/>
+  <path d="M121 63c4 4 14 4 18 0" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Brand Wordmark -->
+  <text x="130" y="95" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="17" font-weight="800" letter-spacing="1.5" fill="#683D69">BawbtMIC</text>
+  <text x="130" y="107" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2" fill="#6E655D">SCHOOL MANAGEMENT PLATFORM</text>
+</svg>
