@@ -103,6 +103,15 @@ export function switchTab(viewName, { updateHash = true, scrollTop = true, recor
         history.pushState(null, '', `#${target}`);
     }
 
+    // 6b. Track SPA virtual pageview in Google Analytics (GA4)
+    if (recordHistory && typeof window.gtag === 'function') {
+        window.gtag('event', 'page_view', {
+            page_title: `${document.title} — ${target}`,
+            page_path: `/#${target}`,
+            page_location: window.location.href,
+        });
+    }
+
     // 7. Reset scroll cleanly
     if (scrollTop) {
         window.scrollTo({ top: 0, behavior: 'instant' });

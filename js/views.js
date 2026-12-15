@@ -602,6 +602,14 @@ export function openProjectSheet(projectId, fromSystemsSheet = false) {
     if (!proj) return;
     const lang = getLang();
 
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', 'view_project', {
+            project_id: proj.id,
+            project_name: proj.title.en,
+            project_category: proj.category,
+        });
+    }
+
     const bodyHtml = `
         <div class="space-y-5">
             ${renderProjectVisual(proj)}
@@ -776,11 +784,17 @@ export function handleInquirySubmit(event, source, channel) {
     }
 
     if (channel === 'whatsapp') {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'contact_submit', { channel: 'whatsapp', source });
+        }
         let text = `Hello Eng. Abdulhakim,\nName: ${name}`;
         if (email) text += `\nEmail: ${email}`;
         text += `\n\n${message}`;
         window.open(`${CONTACT_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     } else {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'contact_submit', { channel: 'email', source });
+        }
         const subject = encodeURIComponent(`Inquiry from ${name}`);
         const body = encodeURIComponent(`Name: ${name}\nEmail: ${email || 'N/A'}\n\n${message}`);
         window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
