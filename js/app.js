@@ -2,6 +2,7 @@ import { I18N } from './data.js';
 import {
     t,
     showToast,
+    showTechHint,
     toggleFullscreen,
     initFullscreenListeners,
     syncFullscreenButtonState,
@@ -110,6 +111,7 @@ window.HakimApp = {
     openSkillsSheet,
     openSystemsEntry,
     openSystemsSheet,
+    showTechHint,
     setHeroSlide,
     nextHeroSlide,
     prevHeroSlide,

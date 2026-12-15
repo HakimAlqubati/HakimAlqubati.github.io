@@ -1,7 +1,52 @@
 import { I18N } from './data.js';
 
 let toastTimer = null;
+let techHintFadeTimer = null;
+let techHintHideTimer = null;
 let isSimulatedFullscreen = false;
+
+export function showTechHint(buttonEl, title, subtitle = '') {
+    const tip = document.getElementById('heroTechTooltip');
+    const card = document.getElementById('heroSliderCard');
+    const titleEl = document.getElementById('heroTechTooltipTitle');
+    const subEl = document.getElementById('heroTechTooltipSub');
+    if (!tip || !card || !buttonEl || !titleEl) return;
+
+    if (techHintFadeTimer) clearTimeout(techHintFadeTimer);
+    if (techHintHideTimer) clearTimeout(techHintHideTimer);
+
+    titleEl.textContent = title;
+    if (subEl) {
+        subEl.textContent = subtitle;
+        subEl.classList.toggle('hidden', !subtitle);
+    }
+
+    // Position safely inside #heroSliderCard right above (or below if near top) the clicked bubble
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = buttonEl.getBoundingClientRect();
+    const rawLeft = (btnRect.left - cardRect.left) + (btnRect.width / 2);
+    const clampedLeft = Math.max(104, Math.min(cardRect.width - 104, rawLeft));
+    const aboveTop = (btnRect.top - cardRect.top) - 52;
+    const topPos = aboveTop > 12 ? aboveTop : (btnRect.bottom - cardRect.top) + 10;
+
+    tip.style.left = `${clampedLeft}px`;
+    tip.style.top = `${topPos}px`;
+
+    // Reset state -> show immediately -> start smooth gradual fade at 1.7s -> gone at 3.0s
+    tip.classList.remove('hidden', 'is-fading', 'is-visible');
+    void tip.offsetWidth;
+    tip.classList.add('is-visible');
+
+    techHintFadeTimer = setTimeout(() => {
+        tip.classList.remove('is-visible');
+        tip.classList.add('is-fading');
+    }, 1700);
+
+    techHintHideTimer = setTimeout(() => {
+        tip.classList.remove('is-fading', 'is-visible');
+        tip.classList.add('hidden');
+    }, 3000);
+}
 
 export function getLang() {
     return document.documentElement.lang === 'ar' ? 'ar' : 'en';
