@@ -89,7 +89,9 @@ export const I18N = {
         filter_erp: 'ERP Systems',
         filter_api: 'EdTech & API',
         filter_commerce: 'HR & Commerce',
+        filter_websites: 'Websites',
         project_inspect: 'View architecture',
+        visit_website: 'Visit Website',
 
         // Experience View
         exp_title: 'Professional Experience',
@@ -238,7 +240,9 @@ export const I18N = {
         filter_erp: 'أنظمة ERP',
         filter_api: 'تعليم و API',
         filter_commerce: 'حضور وتجارة',
+        filter_websites: 'المواقع الإلكترونية',
         project_inspect: 'عرض التفاصيل المعمارية',
+        visit_website: 'زيارة الموقع',
 
         // Experience View
         exp_title: 'الخبرات المهنية',
@@ -463,6 +467,117 @@ export const PROJECTS = [
             ],
         },
         stack: ['Laravel', 'Dynamic Reporting', 'Schema Normalization', 'E-Commerce', 'SQL'],
+    },
+    {
+        id: 'medvion-web',
+        category: 'websites',
+        company: 'Medvion+',
+        year: 'Live Website',
+        liveUrl: 'https://medvion.org/',
+        logo: 'imgs/projects/svg/medvion.svg',
+        title: {
+            en: 'Medvion — Educational Platform',
+            ar: 'منصة Medvion التعليمية',
+        },
+        role: {
+            en: 'Full Stack Web Developer',
+            ar: 'مطور ويب متكامل',
+        },
+        badge: {
+            en: 'EdTech Website',
+            ar: 'منصة تعليمية',
+        },
+        summary: {
+            en: 'Official educational web platform for Medvion+, built for clean medical learning discovery, fast content delivery, and bilingual accessibility.',
+            ar: 'الموقع الرسمي لمنصة Medvion+ التعليمية، مصمم لتقديم تجربة تعلم طبية سلسة وسريعة التصفح مع دعم ثنائي اللغة.',
+        },
+        highlights: {
+            en: [
+                'Clean educational storefront and content experience tailored for medical learners.',
+                'Responsive architecture with bilingual support and fast page loads.',
+                'Production web platform deployed and accessible at medvion.org.',
+            ],
+            ar: [
+                'واجهة تعليمية نظيفة ومصممة لطلبة ومهتمي التعليم الطبي.',
+                'بنية متجاوبة وسريعة التصفح مع دعم ثنائي اللغة.',
+                'منصة إنتاجية منشورة ومتاحة عبر medvion.org.',
+            ],
+        },
+        stack: ['Laravel', 'Tailwind CSS', 'Responsive UI', 'SEO'],
+    },
+    {
+        id: 'hairline-web',
+        category: 'websites',
+        company: 'Hairline · Riyadh',
+        year: 'Live Website',
+        liveUrl: 'https://hairline.sa',
+        logo: 'imgs/projects/svg/hairline.svg',
+        title: {
+            en: 'Hairline Beauty Salon — Riyadh',
+            ar: 'صالون هيرلاين للتجميل — الرياض',
+        },
+        role: {
+            en: 'System Architect & Full Stack',
+            ar: 'مهندس معماري ومطور Full Stack',
+        },
+        badge: {
+            en: 'App-Like Web & Booking',
+            ar: 'موقع وتطبيق حجز فوري',
+        },
+        summary: {
+            en: 'Luxury beauty salon web platform in Riyadh engineered as a mobile-first App Shell PWA with instant PJAX navigation, services menu, and live appointment booking.',
+            ar: 'منصة صالون هيرلاين التجميلي بالرياض، مبنية بأسلوب App Shell PWA للتنقل الفوري بدون إعادة تحميل مع دليل خدمات ونظام حجز مواعيد متكامل.',
+        },
+        highlights: {
+            en: [
+                'Mobile-first App Shell delivering native Android/iOS ergonomics alongside a wide desktop layout.',
+                'End-to-end appointment booking workflow with specialist selection, live availability, and OTP/Google verification.',
+                'SEO-optimized SSR routes paired with instant PJAX transitions and FilamentPHP admin dashboard.',
+            ],
+            ar: [
+                'هيكل App Shell يمنح تجربة تطبيق جوال سلسة مع تصميم كمبيوتر متكامل.',
+                'نظام حجز مواعيد متكامل مع اختيار الأخصائية والمواعيد المتاحة والتحقق عبر الجوال أو Google.',
+                'مسارات SSR مهيأة لمحركات البحث مع تنقل PJAX فوري ولوحة إدارة بـ FilamentPHP.',
+            ],
+        },
+        stack: ['Laravel', 'FilamentPHP', 'Tailwind CSS v4', 'PWA / PJAX'],
+    },
+    {
+        id: 'nlt-workbench-web',
+        category: 'websites',
+        company: 'NLT Software · Malaysia',
+        year: 'Live Website',
+        liveUrl: 'http://workbencherp.com/',
+        logo: 'imgs/projects/svg/nlt-malaysia.svg',
+        title: {
+            en: 'NLT Software — Workbench ERP Portal',
+            ar: 'شركة NLT للبرمجيات (ماليزيا) — Workbench ERP',
+        },
+        role: {
+            en: 'Lead Architect & Web Developer',
+            ar: 'مهندس معماري ومطور ويب',
+        },
+        badge: {
+            en: 'Corporate & SaaS Website',
+            ar: 'موقع شركة ومنتج ERP',
+        },
+        summary: {
+            en: 'Official corporate website and product showcase for NLT Software Company in Malaysia, presenting the Workbench ERP platform and enterprise solutions.',
+            ar: 'الموقع الرسمي لشركة NLT للبرمجيات في ماليزيا والواجهة التعريفية لمنصة Workbench ERP والحلول المؤسسية.',
+        },
+        highlights: {
+            en: [
+                'Official product and corporate web presence for NLT Software in Malaysia.',
+                'Clear presentation of Workbench ERP capabilities, enterprise modules, and B2B value proposition.',
+                'Built and maintained alongside the core multi-tenant ERP backend infrastructure.',
+            ],
+            ar: [
+                'الواجهة الرسمية لشركة NLT للبرمجيات في ماليزيا.',
+                'عرض احترافي لوحدات ومزايا منصة Workbench ERP والحلول المؤسسية.',
+                'تطوير وصيانة مستمرة جنباً إلى جنب مع البنية الخلفية لنظام ERP.',
+            ],
+        },
+        stack: ['Laravel', 'Corporate Web', 'Tailwind CSS', 'ERP Showcase'],
     },
 ];
 

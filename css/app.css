@@ -339,6 +339,72 @@ body.simulated-fullscreen #mobileBottomNav {
     animation: heroTextFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ============================================================
+   Layered Tech Hero Environment & Ultra-Slow GPU Floating Glass Tiles
+   (Zero JS, Zero backdrop-filter, GPU transform-only, paused off-home)
+   ============================================================ */
+.hero-tech-env {
+    background-color: #101319;
+    background-image:
+        radial-gradient(ellipse 60% 75% at 78% 52%, rgba(184, 147, 94, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 60% at 22% 30%, rgba(56, 120, 198, 0.10) 0%, transparent 65%),
+        linear-gradient(145deg, #0D1016 0%, #141923 55%, #11151D 100%);
+}
+
+.hero-tech-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 85% 85% at 65% 50%, #000 15%, transparent 90%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 65% 50%, #000 15%, transparent 90%);
+}
+
+.tech-float-tile {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.15rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        0 12px 28px -8px rgba(0, 0, 0, 0.55);
+    will-change: transform;
+    pointer-events: none;
+    user-select: none;
+}
+
+body:not(.view-home) .tech-float-tile {
+    animation-play-state: paused !important;
+}
+
+@keyframes floatDriftA {
+    0%   { transform: translate3d(0px, 0px, 0) rotate(-2deg); }
+    50%  { transform: translate3d(14px, -18px, 0) rotate(2deg); }
+    100% { transform: translate3d(-10px, 12px, 0) rotate(-1deg); }
+}
+
+@keyframes floatDriftB {
+    0%   { transform: translate3d(0px, 0px, 0) rotate(2deg); }
+    50%  { transform: translate3d(-16px, 14px, 0) rotate(-2.5deg); }
+    100% { transform: translate3d(12px, -12px, 0) rotate(1.5deg); }
+}
+
+@keyframes floatDriftC {
+    0%   { transform: translate3d(0px, 0px, 0) rotate(-1.5deg); }
+    50%  { transform: translate3d(12px, 16px, 0) rotate(2.5deg); }
+    100% { transform: translate3d(-14px, -10px, 0) rotate(-2deg); }
+}
+
+.drift-1 { animation: floatDriftA 28s ease-in-out -4s infinite alternate; }
+.drift-2 { animation: floatDriftB 34s ease-in-out -11s infinite alternate; }
+.drift-3 { animation: floatDriftC 31s ease-in-out -7s infinite alternate; }
+.drift-4 { animation: floatDriftB 37s ease-in-out -16s infinite alternate; }
+.drift-5 { animation: floatDriftA 33s ease-in-out -21s infinite alternate; }
+.drift-6 { animation: floatDriftC 29s ease-in-out -9s infinite alternate; }
+
 @keyframes viewFadeIn {
     from {
         opacity: 0;

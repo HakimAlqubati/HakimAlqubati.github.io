@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110" fill="none" role="img" aria-label="Medvion Educational Platform">
+  <defs>
+    <linearGradient id="mvBlueTeal" x1="68" y1="14" x2="146" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B62B8"/>
+      <stop offset="55%" stop-color="#0A76B5"/>
+      <stop offset="100%" stop-color="#00A699"/>
+    </linearGradient>
+    <linearGradient id="mvStem" x1="74" y1="14" x2="74" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0969BE"/>
+      <stop offset="100%" stop-color="#0E4FA1"/>
+    </linearGradient>
+  </defs>
+  <!-- Left vertical stem of M -->
+  <path d="M74 18V66" stroke="url(#mvStem)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Right partial stem behind + -->
+  <path d="M138 18V40" stroke="#0E53A8" stroke-width="13" stroke-linecap="round"/>
+  <!-- M chevron -->
+  <path d="M74 18L106 47L138 18" stroke="url(#mvBlueTeal)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Medical Plus (+) -->
+  <path d="M138 45V69M126 57H150" stroke="#009E91" stroke-width="10" stroke-linecap="round"/>
+  <!-- ECG Heartbeat Pulse -->
+  <path d="M156 57H163L167 49L172 64L177 52L182 67L189 40L196 63L201 57H214" stroke="#1EA99C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Brand Wordmark -->
+  <text x="140" y="92" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="0.8" fill="#0E4FA1">Medvion<tspan fill="#009E91">+</tspan></text>
+  <text x="140" y="106" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2" fill="#6E655D">MEDICAL EDUCATION PLATFORM</text>
+</svg>

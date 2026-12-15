@@ -226,30 +226,67 @@
                     </button>
                 </div>
 
-                <!-- Full-Bleed Portrait Hero: Mobile (Square + Bottom Scrim) | Desktop (16:9 Split Left-Text / Right-Portrait) -->
+                <!-- Layered Tech Hero: Layer 0 Dark Tech Env + Layer 1 Ultra-Slow Floating Glass Tiles + Layer 2 Transparent Portrait Cutout + Layer 3 Bottom-Left Text Slider -->
                 <div id="heroSliderCard"
-                     class="relative rounded-3xl overflow-hidden flex-1 min-h-0 bg-[#14110E] border border-[#E8E1D5] shadow-lg select-none">
-                    <!-- Responsive Art-Directed Portrait (16:9 Outpainted on Desktop, Square WebP on Mobile) -->
-                    <picture class="absolute inset-0 w-full h-full">
-                        <source media="(min-width: 768px)" srcset="imgs/hakim-desktop.webp">
+                     class="relative rounded-3xl overflow-hidden flex-1 min-h-0 hero-tech-env border border-[#E8E1D5] shadow-lg select-none">
+
+                    <!-- Layer 0: Subtle Architectural Grid -->
+                    <div class="absolute inset-0 hero-tech-grid pointer-events-none"></div>
+
+                    <!-- Layer 1 (Behind Portrait): Ultra-Slow Floating Glass Tech Tiles (Zero JS / GPU-Only) -->
+                    <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+                        <!-- PHP Tile -->
+                        <div class="tech-float-tile drift-1 w-14 h-14 sm:w-16 sm:h-16 md:w-[74px] md:h-[74px] top-[10%] left-[8%] md:left-[48%] opacity-75">
+                            <span class="font-mono-code font-bold text-sm sm:text-base md:text-lg text-[#9CB4F8] tracking-tight">php</span>
+                        </div>
+
+                        <!-- Laravel Tile -->
+                        <div class="tech-float-tile drift-2 w-14 h-14 sm:w-16 sm:h-16 md:w-[76px] md:h-[76px] top-[7%] right-[10%] md:right-[6%] opacity-80">
+                            <i class="fa-brands fa-laravel text-2xl sm:text-3xl text-[#F58C64]"></i>
+                        </div>
+
+                        <!-- AWS Tile -->
+                        <div class="tech-float-tile drift-3 w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] top-[38%] right-[5%] md:right-[3%] opacity-75">
+                            <i class="fa-brands fa-aws text-2xl sm:text-3xl text-[#F2B35B]"></i>
+                        </div>
+
+                        <!-- AI Tile -->
+                        <div class="tech-float-tile drift-4 w-13 h-13 sm:w-15 sm:h-15 md:w-[68px] md:h-[68px] top-[40%] left-[6%] md:left-[42%] opacity-70">
+                            <span class="font-heading font-extrabold text-base sm:text-lg md:text-xl text-[#D4C4FA] tracking-wide">AI</span>
+                        </div>
+
+                        <!-- MySQL / Database Tile -->
+                        <div class="tech-float-tile drift-5 w-14 h-14 sm:w-16 sm:h-16 md:w-[70px] md:h-[70px] top-[14%] left-[44%] md:left-[26%] opacity-60 hidden sm:flex">
+                            <i class="fa-solid fa-database text-xl sm:text-2xl text-[#6CC3E6]"></i>
+                        </div>
+
+                        <!-- Code / Architecture Tile -->
+                        <div class="tech-float-tile drift-6 w-12 h-12 sm:w-14 sm:h-14 md:w-[64px] md:h-[64px] top-[24%] left-[12%] md:left-[10%] opacity-50 hidden md:flex">
+                            <i class="fa-solid fa-code text-lg sm:text-xl text-[#E6D5B8]"></i>
+                        </div>
+                    </div>
+
+                    <!-- Layer 2 (Foreground): Transparent Cutout Portrait (Flush Right on Desktop, Centered on Mobile) -->
+                    <div class="absolute inset-0 z-20 pointer-events-none flex items-end justify-center md:justify-end">
                         <img id="heroPortraitImg"
-                             src="imgs/hakim-theme.webp"
-                             onerror="this.onerror=null; this.src='imgs/hakim-theme.jpg';"
+                             src="imgs/hakim-cutout.webp"
+                             onerror="this.onerror=null; this.src='imgs/hakim-theme.webp';"
                              alt="Abdulhakim Alqubati — System Architect"
                              loading="eager"
                              decoding="async"
-                             class="w-full h-full object-cover object-[50%_22%] md:object-right">
-                    </picture>
+                             class="h-[90%] sm:h-[92%] md:h-[96%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_14px_32px_rgba(0,0,0,0.45)]">
+                    </div>
 
-                    <!-- Mobile Bottom Translucent Scrim -->
-                    <div class="md:hidden absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#14110E]/95 via-[#1C1713]/72 to-transparent pointer-events-none"></div>
+                    <!-- Layer 3a: Mobile Bottom Translucent Scrim -->
+                    <div class="md:hidden absolute inset-x-0 bottom-0 h-[56%] z-20 bg-gradient-to-t from-[#100E0C]/95 via-[#181411]/72 to-transparent pointer-events-none"></div>
 
-                    <!-- Desktop Left-Side Subtle Scrim (Keeps Right Portrait Unobstructed & Bright) -->
-                    <div class="hidden md:block absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-[#120F0D]/90 via-[#181411]/60 to-transparent pointer-events-none"></div>
+                    <!-- Layer 3b: Desktop Left-Bottom Subtle Scrim -->
+                    <div class="hidden md:block absolute inset-y-0 left-0 w-[58%] z-20 bg-gradient-to-r from-[#0E1117]/92 via-[#11151D]/60 to-transparent pointer-events-none"></div>
+                    <div class="hidden md:block absolute inset-x-0 bottom-0 h-[44%] z-20 bg-gradient-to-t from-[#0D1016]/88 via-[#0D1016]/35 to-transparent pointer-events-none"></div>
 
-                    <!-- Responsive Text Slider Overlay -->
-                    <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:inset-y-0 md:left-0 md:right-auto md:w-[54%] md:p-10 lg:p-12 z-10 flex items-end md:items-center">
-                        <div class="w-full flex items-end justify-between gap-4 md:flex-col md:items-start md:gap-7">
+                    <!-- Layer 3c: Text Slider Overlay (Lowered on Desktop + Indicators Anchored Bottom-Left) -->
+                    <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:p-9 lg:p-11 md:w-[56%] z-30">
+                        <div class="w-full flex items-end justify-between gap-4 md:flex-col md:items-start md:gap-5">
                             <div id="heroTextSlideContent" class="min-w-0 max-w-md"></div>
                             <div id="heroSlideIndicators" class="flex items-center gap-1.5 pb-1 md:pb-0 shrink-0"></div>
                         </div>
@@ -287,6 +324,10 @@
                             onclick="window.HakimApp.filterProjects('commerce')"
                             class="min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition shrink-0 cursor-pointer"
                             data-i18n="filter_commerce">HR &amp; Commerce</button>
+                    <button type="button" data-project-filter="websites"
+                            onclick="window.HakimApp.filterProjects('websites')"
+                            class="min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition shrink-0 cursor-pointer"
+                            data-i18n="filter_websites">Websites</button>
                 </div>
 
                 <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>

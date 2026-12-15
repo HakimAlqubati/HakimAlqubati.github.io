@@ -80,10 +80,23 @@ function renderProjectCard(proj, lang) {
                         </span>
                     `).join('')}
                 </div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8F6D3B] shrink-0">
-                    <span>${t('project_inspect')}</span>
-                    <i class="fa-solid ${arrowIcon} text-[11px]"></i>
-                </span>
+                <div class="flex items-center gap-3 shrink-0">
+                    ${proj.liveUrl ? `
+                        <a href="${proj.liveUrl}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           onclick="event.stopPropagation()"
+                           class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#F6EFE2] hover:bg-[#B8935E] text-[#8F6D3B] hover:text-white border border-[#E6D5B8] transition">
+                            <span>${t('visit_website')}</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    ` : `
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8F6D3B]">
+                            <span>${t('project_inspect')}</span>
+                            <i class="fa-solid ${arrowIcon} text-[11px]"></i>
+                        </span>
+                    `}
+                </div>
             </div>
         </article>
     `;
@@ -316,11 +329,7 @@ export function openSkillsSheet() {
 }
 
 export function openSkillsEntry() {
-    if (window.innerWidth < 768) {
-        openSkillsSheet();
-    } else {
-        window.HakimApp.switchTab('skills');
-    }
+    openSkillsSheet();
 }
 
 // ============================================================
@@ -522,14 +531,32 @@ export function openProjectSheet(projectId, fromSystemsSheet = false) {
         </div>
     `;
 
-    const footerHtml = `
-        <button type="button"
-                onclick="window.HakimApp.openContactSheet('${proj.title[lang].replace(/'/g, '')}')"
-                class="w-full min-h-[46px] rounded-xl bg-[#211C18] hover:bg-[#362E28] text-white text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-regular fa-paper-plane text-xs"></i>
-            <span>${t('sheet_discuss_btn')}</span>
-        </button>
-    `;
+    const footerHtml = proj.liveUrl
+        ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a href="${proj.liveUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="w-full min-h-[46px] px-4 rounded-xl bg-[#B8935E] hover:bg-[#8F6D3B] text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+                    <span>${t('visit_website')}</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+                <button type="button"
+                        onclick="window.HakimApp.openContactSheet('${proj.title[lang].replace(/'/g, '')}')"
+                        class="w-full min-h-[46px] px-4 rounded-xl bg-[#211C18] hover:bg-[#362E28] text-white text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-paper-plane text-xs"></i>
+                    <span>${t('sheet_discuss_btn')}</span>
+                </button>
+            </div>
+        `
+        : `
+            <button type="button"
+                    onclick="window.HakimApp.openContactSheet('${proj.title[lang].replace(/'/g, '')}')"
+                    class="w-full min-h-[46px] rounded-xl bg-[#211C18] hover:bg-[#362E28] text-white text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-regular fa-paper-plane text-xs"></i>
+                <span>${t('sheet_discuss_btn')}</span>
+            </button>
+        `;
 
     openBottomSheet({
         title: proj.title[lang],
