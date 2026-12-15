@@ -1,4 +1,5 @@
 import { toggleSidebar, closeBottomSheet } from './ui.js';
+import { syncExperienceScrollspy } from './views.js';
 
 const VALID_VIEWS = ['home', 'projects', 'experience', 'skills', 'contact'];
 let currentView = 'home';
@@ -84,11 +85,17 @@ export function switchTab(viewName, { updateHash = true, scrollTop = true, recor
         item.classList.toggle('bg-[#F6EFE2]/60', isMatch);
     });
 
-    // 5. Hide Desktop floating Hire button when already on Contact tab
+    // 5. Hide Desktop floating Contact button when already on Contact tab
     const desktopFab = document.getElementById('desktopFloatingContact');
     if (desktopFab) {
         desktopFab.classList.toggle('md:hidden', target === 'contact');
         desktopFab.classList.toggle('md:flex', target !== 'contact');
+    }
+
+    // 5b. Show Floating Left Experience Year Rail ONLY on Experience tab (Desktop lg+)
+    const expRail = document.getElementById('expYearFloatingRail');
+    if (expRail) {
+        expRail.classList.toggle('lg:flex', target === 'experience');
     }
 
     // 6. Update URL hash cleanly without jumping
@@ -99,6 +106,11 @@ export function switchTab(viewName, { updateHash = true, scrollTop = true, recor
     // 7. Reset scroll cleanly
     if (scrollTop) {
         window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // 8. Sync Experience year scrollspy when entering Experience view
+    if (target === 'experience') {
+        requestAnimationFrame(() => syncExperienceScrollspy());
     }
 }
 

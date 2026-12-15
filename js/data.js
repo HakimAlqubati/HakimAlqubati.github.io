@@ -583,6 +583,8 @@ export const PROJECTS = [
 
 export const EXPERIENCES = [
     {
+        id: 'exp-nlt',
+        yearTag: '2023–Now',
         current: true,
         company: {
             en: 'NLT Software Company',
@@ -612,6 +614,8 @@ export const EXPERIENCES = [
         },
     },
     {
+        id: 'exp-smartlife',
+        yearTag: '2022–23',
         current: false,
         company: {
             en: 'Smart Life Software Company',
@@ -637,6 +641,8 @@ export const EXPERIENCES = [
         },
     },
     {
+        id: 'exp-cloudsnap',
+        yearTag: '2022',
         current: false,
         company: {
             en: 'Cloud Snap Software Company',
@@ -664,6 +670,8 @@ export const EXPERIENCES = [
         },
     },
     {
+        id: 'exp-yottagate',
+        yearTag: '2019–22',
         current: false,
         company: {
             en: 'Yottagate Software Company',

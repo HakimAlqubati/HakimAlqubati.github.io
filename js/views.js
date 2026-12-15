@@ -412,42 +412,157 @@ export function renderProjects(filter = activeProjectFilter) {
     });
 }
 
+let activeExpId = 'exp-nlt';
+let expScrollBound = false;
+
+function getExperienceMilestones() {
+    return [
+        ...EXPERIENCES.map((exp) => ({ id: exp.id, label: exp.yearTag })),
+        { id: 'exp-education', label: '2019' },
+    ];
+}
+
+export function setActiveExperienceYear(targetId) {
+    activeExpId = targetId;
+    document.querySelectorAll('[data-exp-year-btn]').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-exp-year-btn') === targetId;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-current', isMatch ? 'true' : 'false');
+        if (isMatch && btn.parentElement && btn.parentElement.id === 'expYearMobileBar') {
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+    });
+}
+
+export function scrollToExperience(targetId) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    setActiveExperienceYear(targetId);
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+export function syncExperienceScrollspy() {
+    const expSection = document.querySelector('[data-view="experience"]');
+    if (!expSection || !expSection.classList.contains('is-active')) return;
+
+    const milestones = Array.from(document.querySelectorAll('[data-exp-milestone]'));
+    if (!milestones.length) return;
+
+    // If near bottom of page, activate the last milestone (Education 2019)
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 130) {
+        setActiveExperienceYear(milestones[milestones.length - 1].getAttribute('data-exp-milestone'));
+        return;
+    }
+
+    const anchorY = 170;
+    let chosen = milestones[0].getAttribute('data-exp-milestone');
+    for (const el of milestones) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+            chosen = el.getAttribute('data-exp-milestone');
+        }
+    }
+    setActiveExperienceYear(chosen);
+}
+
+function bindExperienceScrollspy() {
+    if (expScrollBound) return;
+    expScrollBound = true;
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                syncExperienceScrollspy();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    }, { passive: true });
+}
+
 export function renderExperience() {
     const container = document.getElementById('experienceList');
+    const floatingRail = document.getElementById('expYearFloatingRail');
+    const mobileBar = document.getElementById('expYearMobileBar');
     if (!container) return;
     const lang = getLang();
 
-    container.innerHTML = EXPERIENCES.map((exp) => `
-        <article class="editorial-card rounded-2xl p-5 sm:p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3.5 border-b border-[#EAE4DC]">
-                <div class="space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="text-base sm:text-lg font-bold text-[#211C18]">
-                            ${exp.company[lang]}
-                        </h3>
-                        ${exp.current ? `
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F6EFE2] text-[#8F6D3B] border border-[#E6D5B8]">
-                                ${t('exp_current')}
-                            </span>
-                        ` : ''}
-                    </div>
-                    <p class="text-sm font-medium text-[#8F6D3B]">${exp.role[lang]}</p>
-                </div>
-                <span class="text-xs font-mono-code text-[#6E655D] bg-[#F5F1EA] px-3 py-1 rounded-lg border border-[#E8E1D5] self-start whitespace-nowrap">
-                    ${exp.period[lang]}
-                </span>
-            </div>
+    container.innerHTML = EXPERIENCES.map((exp, idx) => `
+        <div id="${exp.id}" data-exp-milestone="${exp.id}" class="scroll-mt-24 relative pl-9 sm:pl-12 pb-8">
+            <!-- Continuous Vertical Timeline Rail -->
+            <span aria-hidden="true"
+                  class="absolute left-[17px] sm:left-[21px] top-6 bottom-0 w-[2px] bg-[#E6D5B8]"></span>
 
-            <ul class="space-y-2.5 text-sm text-[#4A433C] leading-relaxed">
-                ${exp.bullets[lang].map((b) => `
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#B8935E] mt-2.5 shrink-0"></span>
-                        <span class="prose-comfort">${b}</span>
-                    </li>
-                `).join('')}
-            </ul>
-        </article>
+            <!-- Milestone Node Dot -->
+            ${exp.current
+                ? `<span aria-hidden="true" class="absolute left-[10px] sm:left-[14px] top-5 w-4 h-4 rounded-full bg-[#B8935E] ring-4 ring-[#F6EFE2] border-2 border-white z-10"></span>`
+                : `<span aria-hidden="true" class="absolute left-[11px] sm:left-[15px] top-5 w-3.5 h-3.5 rounded-full bg-white border-[3px] border-[#B8935E] z-10"></span>`
+            }
+
+            <!-- Downward Chronological Arrow Connector -->
+            <span aria-hidden="true"
+                  class="absolute left-[7px] sm:left-[11px] bottom-2 w-[22px] h-[22px] rounded-full bg-[#FAF8F5] border border-[#E6D5B8] text-[#B8935E] flex items-center justify-center z-10">
+                <i class="fa-solid fa-arrow-down text-[9px]"></i>
+            </span>
+
+            <article class="editorial-card rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-3.5 border-b border-[#EAE4DC]">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base sm:text-lg font-bold text-[#211C18]">
+                                ${exp.company[lang]}
+                            </h3>
+                            ${exp.current ? `
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F6EFE2] text-[#8F6D3B] border border-[#E6D5B8]">
+                                    ${t('exp_current')}
+                                </span>
+                            ` : ''}
+                        </div>
+                        <p class="text-sm font-medium text-[#8F6D3B]">${exp.role[lang]}</p>
+                    </div>
+                    <span class="text-xs font-mono-code text-[#6E655D] bg-[#F5F1EA] px-3 py-1 rounded-lg border border-[#E8E1D5] self-start whitespace-nowrap">
+                        ${exp.period[lang]}
+                    </span>
+                </div>
+
+                <ul class="space-y-2.5 text-sm text-[#4A433C] leading-relaxed">
+                    ${exp.bullets[lang].map((b) => `
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#B8935E] mt-2.5 shrink-0"></span>
+                            <span class="prose-comfort">${b}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            </article>
+        </div>
     `).join('');
+
+    const milestones = getExperienceMilestones();
+
+    if (floatingRail) {
+        floatingRail.innerHTML = milestones.map((m) => `
+            <button type="button"
+                    data-exp-year-btn="${m.id}"
+                    onclick="window.HakimApp.scrollToExperience('${m.id}')"
+                    class="exp-year-btn ${m.id === activeExpId ? 'is-active' : ''} px-3 py-2 rounded-full font-mono-code text-[11px] font-semibold tracking-tight whitespace-nowrap cursor-pointer shadow-xs">
+                ${m.label}
+            </button>
+        `).join('');
+    }
+
+    if (mobileBar) {
+        mobileBar.innerHTML = milestones.map((m) => `
+            <button type="button"
+                    data-exp-year-btn="${m.id}"
+                    onclick="window.HakimApp.scrollToExperience('${m.id}')"
+                    class="exp-year-btn ${m.id === activeExpId ? 'is-active' : ''} min-h-[34px] px-3.5 py-1 rounded-full font-mono-code text-xs font-semibold shrink-0 cursor-pointer">
+                ${m.label}
+            </button>
+        `).join('');
+    }
+
+    bindExperienceScrollspy();
+    syncExperienceScrollspy();
 }
 
 export function renderSkills() {

@@ -405,6 +405,34 @@ body:not(.view-home) .tech-float-tile {
 .drift-5 { animation: floatDriftA 33s ease-in-out -21s infinite alternate; }
 .drift-6 { animation: floatDriftC 29s ease-in-out -9s infinite alternate; }
 
+/* ============================================================
+   Experience Timeline & Floating Left Year Scrollspy Buttons
+   ============================================================ */
+.exp-year-btn {
+    opacity: 0.48;
+    background-color: rgba(255, 255, 255, 0.82);
+    color: var(--color-ink-muted);
+    border: 1px solid var(--color-border);
+    transition: opacity 0.25s ease, background-color 0.25s ease, color 0.25s ease,
+                border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s ease;
+}
+
+.exp-year-btn:hover {
+    opacity: 0.88;
+    border-color: var(--color-primary-soft);
+    color: var(--color-ink);
+}
+
+.exp-year-btn.is-active {
+    opacity: 1;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    border-color: var(--color-primary);
+    box-shadow: 0 6px 16px -4px rgba(184, 147, 94, 0.45);
+    transform: scale(1.04);
+}
+
 @keyframes viewFadeIn {
     from {
         opacity: 0;

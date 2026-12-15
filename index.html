@@ -266,15 +266,15 @@
                         </div>
                     </div>
 
-                    <!-- Layer 2 (Foreground): Transparent Cutout Portrait (Flush Right on Desktop, Centered on Mobile) -->
-                    <div class="absolute inset-0 z-20 pointer-events-none flex items-end justify-center md:justify-end">
+                    <!-- Layer 2 (Foreground): Transparent Full-Shoulders Cutout Portrait -->
+                    <div class="absolute inset-0 z-20 pointer-events-none flex items-end justify-center md:justify-end md:pr-4 lg:pr-8">
                         <img id="heroPortraitImg"
-                             src="imgs/hakim-cutout.webp"
+                             src="imgs/hakim-cutout.webp?v=2"
                              onerror="this.onerror=null; this.src='imgs/hakim-theme.webp';"
                              alt="Abdulhakim Alqubati — System Architect"
                              loading="eager"
                              decoding="async"
-                             class="h-[90%] sm:h-[92%] md:h-[96%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_14px_32px_rgba(0,0,0,0.45)]">
+                             class="h-[94%] sm:h-[96%] md:h-[98%] w-auto max-w-none object-contain object-bottom drop-shadow-[0_14px_32px_rgba(0,0,0,0.45)]">
                     </div>
 
                     <!-- Layer 3a: Mobile Bottom Translucent Scrim -->
@@ -344,26 +344,39 @@
                     </p>
                 </div>
 
-                <div id="experienceList" class="space-y-4"></div>
+                <!-- Mobile / Tablet Sticky Horizontal Year Pill Strip (Hidden on lg+ where floating left rail shows) -->
+                <div id="expYearMobileBar"
+                     class="lg:hidden sticky top-0 z-20 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pt-2.5 pb-2 -mx-4 px-4 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E8E1D5]/70"></div>
 
-                <!-- Academic Education Card -->
-                <div class="pt-2 space-y-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-[#211C18]" data-i18n="edu_title">
-                        Academic Education
-                    </h2>
-                    <div class="editorial-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-[#F6EFE2] border border-[#E6D5B8] text-[#8F6D3B] flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-graduation-cap text-base"></i>
-                            </div>
-                            <div class="space-y-1">
-                                <h3 class="text-base font-bold text-[#211C18]" data-i18n="edu_college">Sana'a Community College</h3>
-                                <p class="text-sm text-[#4A433C]" data-i18n="edu_deg_1">Bachelor of Technical Education — Software Development Track</p>
-                                <p class="text-xs text-[#6E655D]" data-i18n="edu_deg_2">Higher Diploma in Software Development</p>
-                            </div>
+                <!-- Chronological Vertical Timeline Container -->
+                <div id="experienceList" class="relative"></div>
+
+                <!-- Academic Education Milestone (End of Chronological Timeline: 2019) -->
+                <div id="exp-education" data-exp-milestone="exp-education" class="scroll-mt-24 relative pl-9 sm:pl-12 pt-1">
+                    <!-- Timeline Node for Education -->
+                    <span class="absolute left-[11px] sm:left-[15px] top-6 w-3.5 h-3.5 rounded-full bg-white border-[3px] border-[#B8935E] z-10"></span>
+
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-mono-code font-bold text-[#8F6D3B] bg-[#F6EFE2] px-2.5 py-0.5 rounded-md border border-[#E6D5B8]">2019</span>
+                            <h2 class="text-base sm:text-lg font-bold text-[#211C18]" data-i18n="edu_title">
+                                Academic Education
+                            </h2>
                         </div>
-                        <span class="text-xs font-mono-code text-[#6E655D] bg-[#F5F1EA] px-3 py-1.5 rounded-lg border border-[#E8E1D5] self-start sm:self-center whitespace-nowrap"
-                              data-i18n="edu_meta">Class of 2019 · Sana'a, Yemen</span>
+                        <div class="editorial-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-[#F6EFE2] border border-[#E6D5B8] text-[#8F6D3B] flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-graduation-cap text-base"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h3 class="text-base font-bold text-[#211C18]" data-i18n="edu_college">Sana'a Community College</h3>
+                                    <p class="text-sm text-[#4A433C]" data-i18n="edu_deg_1">Bachelor of Technical Education — Software Development Track</p>
+                                    <p class="text-xs text-[#6E655D]" data-i18n="edu_deg_2">Higher Diploma in Software Development</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono-code text-[#6E655D] bg-[#F5F1EA] px-3 py-1.5 rounded-lg border border-[#E8E1D5] self-start sm:self-center whitespace-nowrap"
+                                  data-i18n="edu_meta">Class of 2019 · Sana'a, Yemen</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -745,8 +758,12 @@
         </div>
 
         <!-- ========================================================
-             6. DESKTOP FLOATING CONTACT BUTTON
+             6. DESKTOP FLOATING CONTACT BUTTON & EXPERIENCE YEAR RAIL
              ======================================================== -->
+        <nav id="expYearFloatingRail"
+             aria-label="Experience timeline years"
+             class="hidden fixed left-4 xl:left-7 top-1/2 -translate-y-1/2 z-20 flex-col gap-2"></nav>
+
         <div id="desktopFloatingContact" class="hidden md:flex fixed bottom-7 end-8 z-30 items-center">
             <button type="button"
                     onclick="window.HakimApp.openContactSheet()"

@@ -27,6 +27,7 @@ import {
     initHeroSliderTouch,
     restartHeroSliderAutoplay,
     handleInquirySubmit,
+    scrollToExperience,
     copyEmail,
     copyPhone,
 } from './views.js';
@@ -114,6 +115,7 @@ window.HakimApp = {
     prevHeroSlide,
     filterProjects: renderProjects,
     handleInquirySubmit,
+    scrollToExperience,
     copyEmail,
     copyPhone,
 };
