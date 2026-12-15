@@ -1,0 +1,24 @@
+{
+  "name": "Abdulhakim Alqubati | System Architect",
+  "short_name": "Hakim",
+  "description": "Portfolio of Abdulhakim Alqubati — System Architect & Backend Engineer specializing in Laravel, ERP, and SaaS platforms.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F5",
+  "theme_color": "#B8935E",
+  "icons": [
+    {
+      "src": "imgs/hakim-1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "imgs/hakim-1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

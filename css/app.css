@@ -1,0 +1,412 @@
+/* ============================================================
+   ABDULHAKIM ALQUBATI — Warm Editorial App-Shell Stylesheet
+   Inspired by Hairline's Responsive App Architecture
+   ============================================================ */
+
+:root {
+    --color-primary: #B8935E;
+    --color-primary-dark: #8F6D3B;
+    --color-primary-light: #F6EFE2;
+    --color-primary-soft: #E6D5B8;
+
+    --color-canvas: #FAF8F5;
+    --color-frame-bg: #F0EBE3;
+    --color-surface: #FFFFFF;
+    --color-surface-muted: #F5F1EA;
+    --color-border: #E8E1D5;
+    --color-border-strong: #D8CEBE;
+
+    --color-ink: #211C18;
+    --color-ink-secondary: #4A433C;
+    --color-ink-muted: #6E655D;
+
+    --shadow-card: 0 2px 12px -2px rgba(33, 28, 24, 0.05), 0 1px 3px rgba(33, 28, 24, 0.03);
+    --shadow-card-hover: 0 12px 28px -8px rgba(33, 28, 24, 0.09), 0 4px 10px -4px rgba(33, 28, 24, 0.04);
+    --shadow-floating: 0 -4px 24px rgba(33, 28, 24, 0.07);
+    --shadow-fab: 0 10px 24px -4px rgba(33, 28, 24, 0.28);
+
+    --header-visible-height: 76px;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--color-frame-bg);
+    color: var(--color-ink);
+    line-height: 1.65;
+    overflow-x: clip;
+}
+
+body.lang-ar {
+    font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.75;
+}
+
+h1, h2, h3, h4, .font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+body.lang-ar h1,
+body.lang-ar h2,
+body.lang-ar h3,
+body.lang-ar h4,
+body.lang-ar .font-heading {
+    font-family: 'Tajawal', sans-serif;
+    letter-spacing: 0;
+}
+
+.font-mono-code {
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Editorial Reading Comfort */
+.prose-comfort {
+    max-width: 65ch;
+    color: var(--color-ink-secondary);
+    line-height: 1.75;
+}
+
+/* ============================================================
+   Non-Scrolling Home Screen (Single-Viewport App Experience)
+   ============================================================ */
+body.view-home {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+body.view-home #appContainer {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding-bottom: 5.5rem;
+}
+
+@media (min-width: 768px) {
+    body.view-home #appContainer {
+        padding-bottom: 1.75rem;
+    }
+}
+
+body.view-home #pageContent {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 0.875rem;
+}
+
+@media (min-width: 768px) {
+    body.view-home #pageContent {
+        padding-top: 1.25rem;
+    }
+}
+
+body.view-home [data-view="home"].is-active {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+body.view-home #pageFooter {
+    display: none;
+}
+
+@media (max-width: 1279px) {
+    body.view-home #floatingWhatsapp {
+        display: none;
+    }
+}
+
+/* ============================================================
+   Simulated & Native Fullscreen Support
+   ============================================================ */
+body.simulated-fullscreen {
+    background-color: var(--color-canvas) !important;
+}
+
+body.simulated-fullscreen #appContainer,
+body.simulated-fullscreen #headerPlaceholder,
+body.simulated-fullscreen #mainHeader,
+body.simulated-fullscreen #mobileBottomNav {
+    max-width: 100% !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   Clean Surface Cards (Restrained, Senior Craft)
+   ============================================================ */
+.editorial-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card-interactive:hover {
+    border-color: var(--color-primary-soft);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+.editorial-card-interactive:active {
+    transform: scale(0.99);
+}
+
+/* ============================================================
+   Smart Auto-Hide Top Header (Hairline Pattern)
+   ============================================================ */
+#mainHeader {
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+#mainHeader.header-hidden {
+    transform: translateY(-110%);
+    pointer-events: none;
+}
+
+#mainHeader.header-visible {
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#mainHeader.header-floating .header-shell {
+    box-shadow: 0 10px 26px -8px rgba(33, 28, 24, 0.16);
+}
+
+/* Comfortable 44px Touch Targets for Header Action Buttons */
+.header-action-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease, border-color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+    .header-action-btn {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        min-height: 42px;
+    }
+}
+
+.header-action-btn:active {
+    transform: scale(0.93);
+}
+
+/* ============================================================
+   Hardware-Accelerated Sidebar Drawer (RTL & LTR Aware)
+   ============================================================ */
+.drawer-backdrop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.26s ease;
+}
+
+.drawer-backdrop.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.sidebar-drawer {
+    visibility: hidden;
+    will-change: transform, visibility;
+    transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0.24s ease;
+}
+
+/* LTR: drawer slides from right */
+[dir="ltr"] .sidebar-drawer {
+    right: 0;
+    left: auto;
+    transform: translate3d(102%, 0, 0);
+    border-top-left-radius: 1.75rem;
+    border-bottom-left-radius: 1.75rem;
+    border-left: 1px solid var(--color-border);
+    box-shadow: -14px 0 38px -10px rgba(33, 28, 24, 0.16);
+}
+
+/* RTL: drawer slides from left (matching Hairline) */
+[dir="rtl"] .sidebar-drawer {
+    left: 0;
+    right: auto;
+    transform: translate3d(-102%, 0, 0);
+    border-top-right-radius: 1.75rem;
+    border-bottom-right-radius: 1.75rem;
+    border-right: 1px solid var(--color-border);
+    box-shadow: 14px 0 38px -10px rgba(33, 28, 24, 0.16);
+}
+
+.sidebar-drawer.sidebar-open {
+    transform: translate3d(0, 0, 0) !important;
+    visibility: visible;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-drawer .drawer-item {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar-drawer.sidebar-open .drawer-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sidebar-drawer.sidebar-open .drawer-item:nth-child(1) { transition-delay: 0.04s; }
+.sidebar-drawer.sidebar-open .drawer-item:nth-child(2) { transition-delay: 0.08s; }
+.sidebar-drawer.sidebar-open .drawer-item:nth-child(3) { transition-delay: 0.12s; }
+.sidebar-drawer.sidebar-open .drawer-item:nth-child(4) { transition-delay: 0.16s; }
+.sidebar-drawer.sidebar-open .drawer-item:nth-child(5) { transition-delay: 0.20s; }
+.sidebar-drawer.sidebar-open .drawer-item:nth-child(6) { transition-delay: 0.24s; }
+
+/* ============================================================
+   Universal Bottom Sheet (Mobile Sheet <-> Desktop Floating Panel)
+   ============================================================ */
+.bottom-sheet {
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.28s ease;
+    will-change: transform, opacity;
+}
+
+.bottom-sheet.is-closed {
+    transform: translate(-50%, 105%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bottom-sheet.is-open {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (min-width: 768px) {
+    .bottom-sheet.is-closed {
+        transform: translate(0, 16px) scale(0.96);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .bottom-sheet.is-open {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* ============================================================
+   View Entrance Animation (Restrained & Crisp)
+   ============================================================ */
+@keyframes heroTextFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text-animate {
+    animation: heroTextFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes viewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.view-panel.is-active {
+    display: block;
+    animation: viewFadeIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.view-panel {
+    display: none;
+}
+
+/* Toast Banner */
+#toastBanner {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+#toastBanner.toast-hidden {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+    pointer-events: none;
+}
+
+#toastBanner.toast-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+/* Scrollbar Utilities */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
