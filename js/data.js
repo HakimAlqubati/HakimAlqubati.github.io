@@ -21,8 +21,8 @@ export const I18N = {
         nav_experience: 'Experience',
         nav_skills: 'Skills',
         nav_contact: 'Contact',
-        nav_hire: 'Hire Me',
-        nav_hire_short: 'Hire',
+        nav_hire: 'Contact',
+        nav_hire_short: 'Contact',
 
         // Header Actions
         btn_fullscreen_enter: 'Enter fullscreen',
@@ -133,6 +133,7 @@ export const I18N = {
         form_message_ph: 'Tell me briefly about your ERP, SaaS, or backend requirements...',
         form_send_email: 'Send via Email',
         form_send_whatsapp: 'Send via WhatsApp',
+        btn_whatsapp_direct: 'Chat Directly on WhatsApp',
 
         // Sheet & Toasts
         sheet_contact_title: 'Start a Conversation',
@@ -280,6 +281,7 @@ export const I18N = {
         form_message_ph: 'اكتب نبذة مختصرة عن مشروعك (ERP، SaaS، أو استشارة معمارية)...',
         form_send_email: 'إرسال عبر البريد الإلكتروني',
         form_send_whatsapp: 'إرسال عبر واتساب',
+        btn_whatsapp_direct: 'تواصل مباشرة عبر واتساب',
 
         // Sheet & Toasts
         sheet_contact_title: 'ابدأ المحادثة',

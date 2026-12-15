@@ -226,26 +226,32 @@
                     </button>
                 </div>
 
-                <!-- Full-Bleed Portrait Hero with Bottom Translucent Text-Only Slider -->
+                <!-- Full-Bleed Portrait Hero: Mobile (Square + Bottom Scrim) | Desktop (16:9 Split Left-Text / Right-Portrait) -->
                 <div id="heroSliderCard"
-                     class="relative rounded-3xl overflow-hidden flex-1 min-h-0 bg-[#1B1714] border border-[#E8E1D5] shadow-lg select-none">
-                    <!-- Full-Bleed Theme-Matched Optimized WebP Portrait (88KB) -->
-                    <img id="heroPortraitImg"
-                         src="imgs/hakim-theme.webp"
-                         onerror="this.onerror=null; this.src='imgs/hakim-theme.jpg';"
-                         alt="Abdulhakim Alqubati — System Architect"
-                         loading="eager"
-                         decoding="async"
-                         class="absolute inset-0 w-full h-full object-cover object-[50%_22%] md:object-[50%_38%]">
+                     class="relative rounded-3xl overflow-hidden flex-1 min-h-0 bg-[#14110E] border border-[#E8E1D5] shadow-lg select-none">
+                    <!-- Responsive Art-Directed Portrait (16:9 Outpainted on Desktop, Square WebP on Mobile) -->
+                    <picture class="absolute inset-0 w-full h-full">
+                        <source media="(min-width: 768px)" srcset="imgs/hakim-desktop.webp">
+                        <img id="heroPortraitImg"
+                             src="imgs/hakim-theme.webp"
+                             onerror="this.onerror=null; this.src='imgs/hakim-theme.jpg';"
+                             alt="Abdulhakim Alqubati — System Architect"
+                             loading="eager"
+                             decoding="async"
+                             class="w-full h-full object-cover object-[50%_22%] md:object-right">
+                    </picture>
 
-                    <!-- Bottom Translucent Dark Gradient Scrim for Effortless Text Legibility -->
-                    <div class="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#14110E]/95 via-[#1C1713]/72 to-transparent pointer-events-none"></div>
+                    <!-- Mobile Bottom Translucent Scrim -->
+                    <div class="md:hidden absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-[#14110E]/95 via-[#1C1713]/72 to-transparent pointer-events-none"></div>
 
-                    <!-- Bottom Text-Only Slider Overlay + Hairline Pill Indicators -->
-                    <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:p-9 z-10">
-                        <div class="flex items-end justify-between gap-4">
-                            <div id="heroTextSlideContent" class="min-w-0 space-y-1.5 sm:space-y-2 max-w-xl"></div>
-                            <div id="heroSlideIndicators" class="flex items-center gap-1.5 pb-1 shrink-0"></div>
+                    <!-- Desktop Left-Side Subtle Scrim (Keeps Right Portrait Unobstructed & Bright) -->
+                    <div class="hidden md:block absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-[#120F0D]/90 via-[#181411]/60 to-transparent pointer-events-none"></div>
+
+                    <!-- Responsive Text Slider Overlay -->
+                    <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:inset-y-0 md:left-0 md:right-auto md:w-[54%] md:p-10 lg:p-12 z-10 flex items-end md:items-center">
+                        <div class="w-full flex items-end justify-between gap-4 md:flex-col md:items-start md:gap-7">
+                            <div id="heroTextSlideContent" class="min-w-0 max-w-md"></div>
+                            <div id="heroSlideIndicators" class="flex items-center gap-1.5 pb-1 md:pb-0 shrink-0"></div>
                         </div>
                     </div>
                 </div>
@@ -420,6 +426,15 @@
                                 <span class="block text-sm font-medium text-[#211C18]" data-i18n="contact_loc_val">Sana'a, Yemen (Remote Ready · UTC+3)</span>
                             </div>
                         </div>
+
+                        <!-- Direct One-Tap WhatsApp Button -->
+                        <a href="https://wa.me/967773030069"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full min-h-[48px] px-5 py-3 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl leading-none"></i>
+                            <span data-i18n="btn_whatsapp_direct">Chat Directly on WhatsApp</span>
+                        </a>
                     </div>
 
                     <!-- Direct Inquiry Form -->
@@ -515,15 +530,15 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-transparent mt-1 nav-dot"></span>
                 </button>
 
-                <!-- 3. Center Prominent Circular FAB: Contact / Hire -->
+                <!-- 3. Center Prominent Circular FAB: Contact -->
                 <div class="flex flex-col items-center justify-center relative">
                     <button type="button"
                             onclick="window.HakimApp.openContactSheet()"
-                            aria-label="Hire Me"
+                            aria-label="Contact"
                             class="-mt-8 w-14 h-14 rounded-full bg-[#B8935E] hover:bg-[#8F6D3B] text-white shadow-fab border-4 border-white flex items-center justify-center active:scale-95 transition cursor-pointer">
                         <i class="fa-regular fa-paper-plane text-lg"></i>
                     </button>
-                    <span class="text-[11px] font-bold text-[#8F6D3B] mt-1 leading-none" data-i18n="nav_hire_short">Hire</span>
+                    <span class="text-[11px] font-bold text-[#8F6D3B] mt-1 leading-none" data-i18n="nav_hire_short">Contact</span>
                 </div>
 
                 <!-- 4. Experience -->
@@ -689,26 +704,15 @@
         </div>
 
         <!-- ========================================================
-             6. DESKTOP FLOATING HIRE BUTTON & WHATSAPP SHORTCUT
+             6. DESKTOP FLOATING CONTACT BUTTON
              ======================================================== -->
         <div id="desktopFloatingContact" class="hidden md:flex fixed bottom-7 end-8 z-30 items-center">
             <button type="button"
                     onclick="window.HakimApp.openContactSheet()"
                     class="min-h-[46px] px-5 py-2.5 rounded-full bg-[#211C18] hover:bg-[#362E28] text-white shadow-fab border border-white/15 active:scale-95 transition flex items-center gap-2.5 text-sm font-semibold cursor-pointer">
                 <i class="fa-regular fa-paper-plane text-xs text-[#E6D5B8]"></i>
-                <span data-i18n="nav_hire">Hire Me</span>
+                <span data-i18n="nav_hire">Contact</span>
             </button>
-        </div>
-
-        <div id="floatingWhatsapp" class="fixed bottom-[88px] start-4 md:bottom-7 md:start-8 z-30">
-            <a href="https://wa.me/967773030069"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="WhatsApp"
-               title="WhatsApp"
-               class="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg border-2 border-white flex items-center justify-center active:scale-95 transition">
-                <i class="fa-brands fa-whatsapp text-2xl leading-none"></i>
-            </a>
         </div>
 
         <!-- ========================================================

@@ -90,22 +90,26 @@ function renderProjectCard(proj, lang) {
 }
 
 // ============================================================
-// Full-Bleed Portrait Hero: Bottom Text-Only Slider (Fixed Height, Zero Jump)
+// Full-Bleed Portrait Hero: Bottom (Mobile) / Left-Half (Desktop) Text Slider
 // ============================================================
 const HERO_TEXT_SLIDES = [
     {
+        eyebrow: 'EXPERIENCE · SINCE 2019',
         title: '6+ Years',
         subtitle: 'Since 2019 · Production backend engineering & architecture.',
     },
     {
+        eyebrow: 'ENTERPRISE PLATFORMS',
         title: 'ERP & SaaS',
         subtitle: 'Multi-Tenant · Scalable B2B & enterprise platforms.',
     },
     {
+        eyebrow: 'CORE ECOSYSTEM',
         title: 'Laravel',
         subtitle: 'FilamentPHP · Modular backends & secure REST APIs.',
     },
     {
+        eyebrow: 'DATA ARCHITECTURE',
         title: 'SQL & Schema',
         subtitle: 'Normalized · High-integrity relational database design.',
     },
@@ -125,11 +129,15 @@ export function renderHeroSlider() {
     const slide = HERO_TEXT_SLIDES[currentHeroSlide];
 
     content.innerHTML = `
-        <div class="hero-text-animate space-y-1.5">
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-none drop-shadow-sm">
+        <div class="hero-text-animate space-y-2 md:space-y-3">
+            <!-- Eyebrow Pill: Hidden on Mobile, Visible on Desktop Only -->
+            <div class="hidden md:inline-block px-3.5 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-[#F6EFE2] text-xs font-semibold tracking-[0.14em] uppercase">
+                ${slide.eyebrow}
+            </div>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-none drop-shadow-sm">
                 ${slide.title}
             </h1>
-            <p class="text-xs sm:text-sm md:text-base text-white/85 font-medium leading-snug min-h-[2.5rem] sm:min-h-[2.75rem] line-clamp-2 max-w-md md:max-w-lg">
+            <p class="text-xs sm:text-sm md:text-base text-white/85 font-medium leading-snug min-h-[2.5rem] sm:min-h-[2.75rem] md:min-h-[3rem] line-clamp-2 max-w-md">
                 ${slide.subtitle}
             </p>
         </div>
@@ -535,6 +543,15 @@ export function openProjectSheet(projectId, fromSystemsSheet = false) {
 export function openContactSheet(prefillTopic = '') {
     const bodyHtml = `
         <div class="space-y-4">
+            <!-- Direct One-Tap WhatsApp Shortcut -->
+            <a href="${CONTACT_INFO.whatsappUrl}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold transition flex items-center justify-center gap-2.5 shadow-sm">
+                <i class="fa-brands fa-whatsapp text-lg leading-none"></i>
+                <span>${t('btn_whatsapp_direct')}</span>
+            </a>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button type="button"
                         onclick="window.HakimApp.copyEmail()"
